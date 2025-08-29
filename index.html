@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apexcify Technologies — Innovate. Build. Scale.</title>
+  <meta name="description" content="Apexcify Technologies: We craft modern web & mobile solutions that help businesses innovate, build and scale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/images/favicon.png">
+  <style>
+    /* Simple fade-up animation for .reveal-up elements */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s cubic-bezier(.77,0,.18,1), transform 0.7s cubic-bezier(.77,0,.18,1);
+    }
+    .reveal-up.visible {
+      opacity: 1;
+      transform: none;
+    }
+    /* Card hover animation */
+    .card {
+      transition: transform 0.3s cubic-bezier(.77,0,.18,1), box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+    /* Button hover animation */
+    .btn, .btn-sm, .btn.outline {
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .btn:hover, .btn-sm:hover, .btn.outline:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+      transform: translateY(-2px) scale(1.04);
+    }
+    /* Gallery image hover zoom */
+    .gallery .item img {
+      transition: transform 0.4s cubic-bezier(.77,0,.18,1);
+    }
+    .gallery .item:hover img {
+      transform: scale(1.06);
+    }
+    /* Tilt effect for .tilt image */
+    .tilt {
+      transition: transform 0.5s cubic-bezier(.77,0,.18,1);
+    }
+    .tilt:hover {
+      transform: rotate(-2deg) scale(1.03);
+    }
+  </style>
+  <script>
+    // Reveal-up animation on scroll
+    document.addEventListener('DOMContentLoaded', function () {
+      function reveal() {
+        document.querySelectorAll('.reveal-up').forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 60) {
+            el.classList.add('visible');
+          }
+        });
+      }
+      window.addEventListener('scroll', reveal);
+      reveal();
+    });
+  </script>
+</head>
+<body>
+  <!-- ================= Header / Navbar ================= -->
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a href="#" class="brand" aria-label="Apexcify Technologies Home">
+        <img src="assets/images/logo.svg" alt="Apexcify Technologies Logo" class="logo">
+        <span>Apexcify<span class="accent">Technologies</span></span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <nav class="nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact" class="btn btn-sm">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= Hero / Slider ================= -->
+  <section class="hero" aria-label="Hero">
+    <button class="hero-nav prev" aria-label="Previous slide">‹</button>
+    <button class="hero-nav next" aria-label="Next slide">›</button>
+    <div class="hero-track">
+      <article class="slide current" style="--bg:url('https://im  ages.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1600&auto=format&fit=crop');">
+        <div class="container slide-inner">
+          <h1 class="reveal-up">Innovate. Build. Scale.</h1>
+          <p class="lead reveal-up" style="--d:120ms">We engineer fast, accessible, and beautiful products for the modern web.</p>
+          <a href="#work" class="btn reveal-up" style="--d:240ms">View Our Work</a>
+        </div>
+      </article>
+
+      <article class="slide" style="--bg:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop');">
+        <div class="container slide-inner">
+          <h2 class="reveal-up">From idea to impact</h2>
+          <p class="lead reveal-up" style="--d:120ms">Design-driven development with a business-first mindset.</p>
+          <a href="#services" class="btn outline reveal-up" style="--d:240ms">Our Services</a>
+        </div>
+      </article>
+
+      <article class="slide" style="--bg:url('https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop');">
+        <div class="container slide-inner">
+          <h2 class="reveal-up">Built for performance</h2>
+          <p class="lead reveal-up" style="--d:120ms">Lighthouse-friendly, SEO-ready, and future-proof.</p>
+          <a href="#contact" class="btn reveal-up" style="--d:240ms">Start a Project</a>
+        </div>
+      </article>
+    </div>
+    <div class="hero-dots" role="tablist" aria-label="Hero pagination"></div>
+  </section>
+
+  <!-- ================= Services ================= -->
+  <section id="services" class="section">
+    <div class="container">
+      <header class="section-head reveal-up">
+        <h2>What we do</h2>
+        <p>End-to-end product development with a focus on quality and speed.</p>
+      </header>
+      <div class="grid cards">
+        <article class="card reveal-up">
+          <div class="icon">
+            <img src="assets/images/ic-code.svg" alt="" aria-hidden="true">
+          </div>
+          <h3>Web Development</h3>
+          <p>Modern, responsive, and accessible websites using HTML, CSS, and JavaScript frameworks.</p>
+        </article>
+        <article class="card reveal-up" style="--d:80ms">
+          <div class="icon">
+            <img src="assets/images/ic-phone.svg" alt="" aria-hidden="true">
+          </div>
+          <h3>Mobile Apps</h3>
+          <p>Cross-platform apps with smooth UX and offline-first capabilities.</p>
+        </article>
+        <article class="card reveal-up" style="--d:160ms">
+          <div class="icon">
+            <img src="assets/images/ic-rocket.svg" alt="" aria-hidden="true">
+          </div>
+          <h3>Cloud & DevOps</h3>
+          <p>CI/CD, containerization, and infrastructure automation for reliable delivery.</p>
+        </article>
+        <article class="card reveal-up" style="--d:240ms">
+          <div class="icon">
+            <img src="assets/images/ic-shield.svg" alt="" aria-hidden="true">
+          </div>
+          <h3>QA & Security</h3>
+          <p>Automated testing, audits, and best practices to ship with confidence.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Portfolio / Work with Filters ================= -->
+  <section id="work" class="section alt">
+    <div class="container">
+      <header class="section-head reveal-up">
+        <h2>Selected Work</h2>
+        <p>Browse by category to explore our recent projects.</p>
+      </header>
+
+      <div class="filters reveal-up" role="tablist" aria-label="Project filters">
+        <button class="chip active" data-filter="all" aria-selected="true">All</button>
+        <button class="chip" data-filter="web">Web</button>
+        <button class="chip" data-filter="mobile">Mobile</button>
+        <button class="chip" data-filter="uiux">UI/UX</button>
+      </div>
+
+      <div class="grid gallery">
+        <!-- Each .item includes category tags in data-cat -->
+        <figure class="item reveal-up" data-cat="web uiux">
+          <img src="./assets/images/Web UI.avif" alt="Dashboard Web App" loading="lazy" />
+          <figcaption>
+            <h4>Analytics Dashboard</h4>
+            <p>Web • UI/UX</p>
+          </figcaption>
+        </figure>
+
+        <figure class="item reveal-up" data-cat="mobile uiux" style="--d:80ms">
+          <img src="./assets/images/Mobile UI.avif" alt="Mobile Banking App" loading="lazy" />
+          <figcaption>
+            <h4>Banking App</h4>
+            <p>Mobile • UI/UX</p>
+          </figcaption>
+        </figure>
+
+        <figure class="item reveal-up" data-cat="web" style="--d:120ms">
+          <img src="./assets/images/E commerace store.avif" alt="E-commerce Storefront" loading="lazy" />
+          <figcaption>
+            <h4>E‑commerce Store</h4>
+            <p>Web</p>
+          </figcaption>
+        </figure>
+
+        <figure class="item reveal-up" data-cat="web uiux" style="--d:160ms">
+          <img src="./assets/images/SaaS Marketing.avif" alt="SaaS Marketing Website" loading="lazy" />
+          <figcaption>
+            <h4>SaaS Marketing</h4>
+            <p>Web • UI/UX</p>
+          </figcaption>
+        </figure>
+
+        <figure class="item reveal-up" data-cat="mobile" style="--d:200ms">
+          <img src="./assets/images/Health Tracker.avif" alt="Health Tracker App" loading="lazy" />
+          <figcaption>
+            <h4>Health Tracker</h4>
+            <p>Mobile</p>
+          </figcaption>
+        </figure>
+
+        <figure class="item reveal-up" data-cat="uiux" style="--d:240ms">
+          <img src="./assets/images/Design System.avif" alt="Design System" loading="lazy" />
+          <figcaption>
+            <h4>Design System</h4>
+            <p>UI/UX</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= About ================= -->
+  <section id="about" class="section">
+    <div class="container about">
+      <div class="about-text reveal-up">
+        <h2>About Apexcify</h2>
+        <p>We are a multidisciplinary team crafting high‑quality digital products. From discovery to delivery, we partner with clients to ship outcomes — not just features.</p>
+        <ul class="ticks">
+          <li>Performance‑first engineering</li>
+          <li>Design systems & accessibility</li>
+          <li>Agile delivery with CI/CD</li>
+        </ul>
+        <a href="#contact" class="btn">Let's talk</a>
+      </div>
+      <div class="about-media reveal-up" style="--d:120ms">
+        <img class="tilt" src="./assets/images/Team working together.avif" alt="Team working together" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Contact ================= -->
+  <section id="contact" class="section alt">
+    <div class="container contact">
+      <header class="section-head reveal-up">
+        <h2>Start your project</h2>
+        <p>Tell us about your idea. We’ll get back within one business day.</p>
+      </header>
+      <form class="contact-form reveal-up" aria-label="Contact form">
+        <div class="row">
+          <label>
+            <span>Name</span>
+            <input type="text" placeholder="Jane Doe" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" placeholder="jane@company.com" required>
+          </label>
+        </div>
+        <label>
+          <span>Project type</span>
+          <select required>
+            <option value="">Select…</option>
+            <option>Website</option>
+            <option>Mobile App</option>
+            <option>SaaS / Platform</option>
+            <option>UI/UX Design</option>
+          </select>
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea rows="5" placeholder="Share a bit about your goals and timeline…" required></textarea>
+        </label>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="brand">
+          <img src="assets/images/logo.svg" alt="" class="logo">
+          <span>Apexcify<span class="accent">Technologies</span></span>
+        </a>
+        <p class="muted">© <span id="year"></span> Apexcify Technologies. All rights reserved.</p>
+      </div>
+      <nav aria-label="Footer links">
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="social">
+        <a href="#" aria-label="Twitter">Twitter</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="GitHub">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <img class="lb-image" alt="Expanded project image" />
+    <button class="lb-next" aria-label="Next">›</button>
+    <div class="lb-counter" aria-live="polite"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
